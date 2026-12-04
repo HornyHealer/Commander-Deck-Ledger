@@ -366,3 +366,14 @@ test('a Moxfield link explains how to paste the list instead', async ({ page }) 
   await page.click('[data-arch="chk"]');
   await expect(page.locator('#chk-fetch-msg')).toContainText("Moxfield doesn't let other sites read its decks");
 });
+
+test('the total mana value sits beside the curve, without lands or the commander, and on the Stats tab', async ({ page }) => {
+  await page.click('[data-act="check"]');
+  // Sol Ring 1 + 2 Counterspell (2 each) + Wrath of God 4 + Fire // Ice (both halves: 4) = 13 over 5 spells
+  await page.fill('#chk-list', '1 Krenko, Mob Boss [Commander]\n1 Sol Ring\n2 Counterspell\n1 Wrath of God\n1 Fire // Ice\n10 Mountain');
+  const cell = page.locator('.chk-deck .k', { hasText: 'Total CMC' });
+  await expect(cell.locator('.v')).toHaveText('13');
+  await expect(cell).toContainText('avg 2.60');
+  await page.click('[data-act="chk-tab"][data-v="stats"]');
+  await expect(page.locator('.statsview')).toContainText('total mana value 13 · average 2.60');
+});

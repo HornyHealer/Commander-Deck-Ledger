@@ -130,9 +130,6 @@ function renderDeck(d) {
   if (S.snap && S.snap.id === d.id) return renderSnapshot(d);
   const t = total(d); const ci = deckCI(d); const removed = removedList(d);
   const changes = d.log.filter(isChange); const histCount = d.log.filter(e => e.kind !== "create").length;
-  const curve = Array(8).fill(0);
-  d.cur.forEach(c => { if (typeOf(c.n) !== "L" && !(d.commanders || []).includes(c.n)) curve[Math.min(7, cmcOf(c.n))] += c.q; });
-  const mx = Math.max(1, ...curve);
   const lands = d.cur.filter(c => typeOf(c.n) === "L").reduce((a, c) => a + c.q, 0);
   const unknown = d.cur.filter(c => !rec(c.n)).length;
   const issues = legality(d); const br = bracketOf(d.cur, deckCombos(d));
@@ -155,7 +152,7 @@ function renderDeck(d) {
     <div class="k"><span class="label">Owned</span><span class="v">${printedTotal(d)}</span></div>
     ${incN ? `<div class="k"><span class="label">Incoming</span><span class="v inc-v">${incN}</span></div>` : ""}
     <div class="k"><span class="label">Changes</span><span class="v">${changes.length}</span></div>
-    <div class="k"><span class="label">Curve</span><div class="curve">${curve.map(v => `<div style="height:${Math.round(v / mx * 100)}%" title="${v}"></div>`).join("")}</div><div class="curve-l">${curve.map((_, i) => `<span>${i === 7 ? "7+" : i}</span>`).join("")}</div></div>
+    ${curveCells(d)}
     <div class="k"><span class="label">Rules</span><span class="checkcell">${issues.length ? `<button class="flag bad flagbtn" data-act="toggle-checks" aria-expanded="${!!S.showChecks}" aria-controls="deck-checks">${issues.length} issue${issues.length === 1 ? "" : "s"} ${S.showChecks ? "▴" : "▾"}</button>` : `<span class="flag good" style="margin:0">Legal</span>`}${unknown ? `<span class="flag warn" style="margin:0">${unknown} unrecognized</span>` : ""}</span></div>
     <div class="k"><span class="label">Bracket</span><button class="v bracket-btn" data-act="toggle-bracket" aria-expanded="${!!S.showBracket}" aria-controls="deck-bracket" title="Why this bracket?">${esc(br.label)}<span class="bname">${esc(br.name)} ${S.showBracket ? "▴" : "▾"}</span></button></div>
   </div>${renderChecks(d, issues)}${renderBracket(br)}

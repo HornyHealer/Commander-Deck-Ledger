@@ -169,6 +169,7 @@ a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 2p
 .summary .v { font: 600 24px/1 var(--mono); letter-spacing: -.02em; }
 .summary .v.ok { color: var(--ink); box-shadow: inset 0 -4px 0 var(--acid); padding-bottom: 3px; }
 .summary .v.warn { color: var(--warn); }
+.summary .mv-avg { text-transform: none; }
 .curve { display: flex; gap: 3px; align-items: flex-end; height: 30px; }
 .curve div { width: 11px; background: var(--ink); min-height: 2px; }
 .curve div:hover { background: var(--hot); }

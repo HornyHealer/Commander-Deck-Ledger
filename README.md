@@ -81,7 +81,7 @@ On a deck page, **Update from Archidekt** compares the deck with its Archidekt l
 
 Each row's cards are behind a **Show cards** toggle. With Swap from Decks chosen, a card that's in more than one of your decks gets a picker for which deck it comes from.
 
-Above the results, the pasted list is also checked as a deck (it isn't saved): its card count, lands, mana curve, the rules check (tap it for the issues; mark the commander with `[Commander]` or a Commander heading) and its bracket (tap for why). **Combos** runs the same Commander Spellbook check as a deck page; the result is kept with the list and counts toward the bracket until the list changes. The results have two tabs: **What you own** (the sorting above) and **Stats** (colors against lands, the mana curve and a sample hand, as on a deck page).
+Above the results, the pasted list is also checked as a deck (it isn't saved): its card count, lands, mana curve with the total and average mana value, the rules check (tap it for the issues; mark the commander with `[Commander]` or a Commander heading) and its bracket (tap for why). **Combos** runs the same Commander Spellbook check as a deck page; the result is kept with the list and counts toward the bracket until the list changes. The results have two tabs: **What you own** (the sorting above) and **Stats** (colors against lands, the mana curve and a sample hand, as on a deck page).
 
 **Moxfield links**: Moxfield only lets approved apps read its decks, so pasting a Moxfield link in a Fetch box explains how to copy the list from Moxfield's Export option instead. Moxfield's exported lists (with set codes, collector numbers and foil marks) paste in as they are.
 
@@ -125,7 +125,7 @@ The site opens on a dark "Defragmenting" screen (in `index.html`, so it shows be
 Each deck has a **Stats** tab:
 
 - **Colors**: for each of the deck's colors, its share of the colored mana symbols in your spells (hybrid symbols count half for each color; both halves of split cards count) beside its share of what your lands make. A land that makes two colors counts for both; fetch lands count for the basic types they search for, and "any basic land" fetches count for all of the deck's colors. When a color's land share is more than 10 points below its symbol share, it's flagged as having few sources.
-- **Mana curve**: spells by mana value (0 to 7+), each bar split by card type, not counting lands or the commander, with the average mana value. The chart colors are a fixed, colorblind-checked order (`--series-1` to `--series-8`); "Counts by type" opens a table with the exact numbers.
+- **Mana curve**: spells by mana value (0 to 7+), each bar split by card type, not counting lands or the commander, with the total and average mana value. The deck's summary row also shows the total (**Total CMC**) and average beside its small curve. The chart colors are a fixed, colorblind-checked order (`--series-1` to `--series-8`); "Counts by type" opens a table with the exact numbers.
 - **Sample hand**: seven random cards from the deck (not the commander; click or tap one to see it bigger), with New hand, Mulligan (London rule: draw seven, put one on the bottom per mulligan; the first mulligan is free, as in multiplayer Commander) and Draw a card.
 
 Land colors come from the card list: each land's record ends with the colors it makes (`landColors` in `js/card-rules.js`, from Scryfall's `produced_mana`, or the basic types a fetch land finds).

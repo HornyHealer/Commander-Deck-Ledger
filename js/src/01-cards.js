@@ -31,6 +31,18 @@ function cmcOf(n) {
   for (const s of r[1].replace(/ \/\/ /g, " ").split(" ")) { const g = s.match(/^(\d+)(?:\/[WUBRG])?$/); if (g) t += +g[1]; else if (s && s !== "X" && s !== "Y") t += 1; }
   return t;
 }
+// The small mana curve on a deck and on Deck check, with the total and average mana value beside it. Like the
+// curve, these leave out lands and the commander.
+function manaCurve(d) {
+  const bars = Array(8).fill(0), cmdrs = d.commanders || []; let sum = 0, spells = 0;
+  d.cur.forEach(c => { if (typeOf(c.n) === "L" || cmdrs.includes(c.n)) return; const mv = cmcOf(c.n); bars[Math.min(7, mv)] += c.q; sum += mv * c.q; spells += c.q; });
+  return { bars, sum, spells, avg: spells ? sum / spells : 0 };
+}
+function curveCells(d) {
+  const m = manaCurve(d), mx = Math.max(1, ...m.bars);
+  return `<div class="k"><span class="label">Curve</span><div class="curve">${m.bars.map(v => `<div style="height:${Math.round(v / mx * 100)}%" title="${v}"></div>`).join("")}</div><div class="curve-l">${m.bars.map((_, i) => `<span>${i === 7 ? "7+" : i}</span>`).join("")}</div></div>
+    <div class="k" title="Mana value of every spell added up, not counting lands or the commander"><span class="label">Total CMC</span><span class="v">${m.sum}</span><span class="label mv-avg">avg ${m.avg.toFixed(2)}</span></div>`;
+}
 const isBasic = n => BASICS.has(norm(n));
 // Card records: [name, cost, type, colorIdentity, flags, oracleId, pairCode, copyLimit, landColors] (see scripts/build-cards.mjs)
 const RULES = window.CardRules; // js/card-rules.js, shared with the card-list builder

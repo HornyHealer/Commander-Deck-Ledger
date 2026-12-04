@@ -46,7 +46,7 @@ function statsOf(d) {
     curve[Math.min(7, mv)][k] = (curve[Math.min(7, mv)][k] || 0) + c.q;
     types[k] = (types[k] || 0) + c.q; spells += c.q; mvSum += mv * c.q;
   }
-  return { pips, sources, curve, types, lands, noColor, unknownLands, spells, avg: spells ? mvSum / spells : 0, deckCols };
+  return { pips, sources, curve, types, lands, noColor, unknownLands, spells, mvSum, avg: spells ? mvSum / spells : 0, deckCols };
 }
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 const fmtN = v => Number.isInteger(v) ? String(v) : v.toFixed(1);
@@ -88,7 +88,7 @@ function statsCurve(st) {
   const table = `<table class="st-table"><thead><tr><th scope="col">Type</th>${st.curve.map((_, mv) => `<th scope="col">${mv === 7 ? "7+" : mv}</th>`).join("")}<th scope="col">All</th></tr></thead><tbody>`
     + present.map(x => `<tr><th scope="row"><i class="s${x.slot}"></i>${x.name}</th>${st.curve.map(b => `<td>${b[x.t] || ""}</td>`).join("")}<td>${st.types[x.t]}</td></tr>`).join("")
     + `</tbody></table>`;
-  return `<section class="st-sec"><h3>Mana curve <span class="muted">${st.spells} spells, not counting lands or your commander · average mana value ${st.avg.toFixed(2)}</span></h3>
+  return `<section class="st-sec"><h3>Mana curve <span class="muted">${st.spells} spells, not counting lands or your commander · total mana value ${st.mvSum} · average ${st.avg.toFixed(2)}</span></h3>
     <div class="st-curve" role="img" aria-label="Mana curve: ${totals.map((v, mv) => `${v} at ${mv === 7 ? "7 or more" : mv}`).join(", ")}">${bars}</div>
     <div class="st-legend">${legend}</div><details class="st-details"><summary>Counts by type</summary><div class="st-tablewrap">${table}</div></details></section>`;
 }

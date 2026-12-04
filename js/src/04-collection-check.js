@@ -72,16 +72,14 @@ function checkResults() {
 // page), and the combo finder.
 function checkDeckStrip(d) {
   const t = total(d), lands = d.cur.filter(c => typeOf(c.n) === "L").reduce((a, c) => a + c.q, 0);
-  const curve = Array(8).fill(0);
-  d.cur.forEach(c => { if (typeOf(c.n) !== "L" && !d.commanders.includes(c.n)) curve[Math.min(7, cmcOf(c.n))] += c.q; });
-  const mx = Math.max(1, ...curve), cb = deckCombos(d);
+  const cb = deckCombos(d);
   // The rules check's advice is about decks; here the commander is marked in the pasted list.
   const issues = legality(d).map(x => x.kind === "commander" && !d.commanders.length ? { ...x, text: "No commander marked. Add [Commander] after its name, or put it under a Commander heading." } : x);
   const br = bracketOf(d.cur, cb);
   return `<div class="summary chk-deck">
       <div class="k"><span class="label">Cards</span><span class="v ${t === 100 ? "ok" : "warn"}">${t}<span class="muted" style="font-size:13px">/100</span></span></div>
       <div class="k"><span class="label">Lands</span><span class="v">${lands}</span></div>
-      <div class="k"><span class="label">Curve</span><div class="curve">${curve.map(v => `<div style="height:${Math.round(v / mx * 100)}%" title="${v}"></div>`).join("")}</div><div class="curve-l">${curve.map((_, i) => `<span>${i === 7 ? "7+" : i}</span>`).join("")}</div></div>
+      ${curveCells(d)}
       <div class="k"><span class="label">Rules</span><span class="checkcell">${issues.length ? `<button class="flag bad flagbtn" data-act="toggle-checks" aria-expanded="${!!S.showChecks}" aria-controls="deck-checks">${issues.length} issue${issues.length === 1 ? "" : "s"} ${S.showChecks ? "▴" : "▾"}</button>` : `<span class="flag good">Legal</span>`}</span></div>
       <div class="k"><span class="label">Bracket</span><button class="v bracket-btn" data-act="toggle-bracket" aria-expanded="${!!S.showBracket}" aria-controls="deck-bracket" title="Why this bracket?">${esc(br.label)}<span class="bname">${esc(br.name)} ${S.showBracket ? "▴" : "▾"}</span></button></div>
       <div class="k"><span class="label">Combos</span><button class="btn sm chk-combos" data-act="chk-combos">${ICONS.combo}${cb ? `<span class="mono">${cb.count}</span> found` : "Find"}</button></div>
